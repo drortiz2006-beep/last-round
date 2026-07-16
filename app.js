@@ -43,12 +43,65 @@ TRADES.forEach(trade => {
   renderCoin(card.querySelector('.coin-slot'), { trade: trade.id, name: 'YOUR NAME HERE', years: 'YEARS OF SERVICE' });
 });
 
-/* ---------- hero coin ---------- */
-renderCoin(document.getElementById('hero-coin-slot'), {
+/* ---------- hero coin (interactive spin) ---------- */
+const heroSlot = document.getElementById('hero-coin-slot');
+renderCoin(heroSlot, {
   trade: 'electrician',
   name: 'R. MARTINEZ',
   years: '1994–2026',
 });
+
+(function spinnableCoin() {
+  const svg = heroSlot.querySelector('svg');
+  const IDLE_SPEED = 0.35;          // deg per frame, gentle idle spin
+  let angle = 0;
+  let velocity = IDLE_SPEED;
+  let dragging = false;
+  let lastX = 0;
+
+  heroSlot.classList.add('spinnable');
+
+  function applyTransform() {
+    // flip the face past 90° so the "back" isn't mirror-image text
+    const rad = angle * Math.PI / 180;
+    const showingBack = Math.cos(rad) < 0;
+    svg.style.transform = `rotateY(${angle}deg)` + (showingBack ? ' scaleX(-1)' : '');
+  }
+
+  function frame() {
+    if (!dragging) {
+      // decay flick velocity back toward the idle spin
+      velocity += (Math.sign(velocity || 1) * IDLE_SPEED - velocity) * 0.02;
+      angle += velocity;
+      applyTransform();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  heroSlot.addEventListener('pointerdown', e => {
+    dragging = true;
+    lastX = e.clientX;
+    heroSlot.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  heroSlot.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    angle += dx * 0.6;
+    velocity = dx * 0.6;
+    applyTransform();
+  });
+  ['pointerup', 'pointercancel'].forEach(ev =>
+    heroSlot.addEventListener(ev, () => {
+      dragging = false;
+      // cap flick speed so it never becomes a blur
+      velocity = Math.max(-14, Math.min(14, velocity));
+      if (Math.abs(velocity) < IDLE_SPEED) velocity = IDLE_SPEED;
+    }));
+
+  requestAnimationFrame(frame);
+})();
 
 /* ---------- engraving preview ---------- */
 const previewSlot = document.getElementById('preview-coin-slot');

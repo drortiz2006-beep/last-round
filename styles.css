@@ -177,6 +177,9 @@ a { color: var(--brass); }
 }
 .coin-slot { position: relative; width: 100%; }
 .coin-slot svg { width: 100%; height: auto; display: block; }
+.coin-slot.spinnable { perspective: 1100px; cursor: grab; touch-action: pan-y; }
+.coin-slot.spinnable:active { cursor: grabbing; }
+.coin-slot.spinnable svg { will-change: transform; }
 .coin-slot-lg { max-width: 430px; }
 
 .coin-arc, .coin-engrave { font-family: var(--serif); font-weight: 700; }
