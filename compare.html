@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last Round — Design Directions</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: #e8e4dc; padding: 40px 20px; }
+  .sheet-title { text-align: center; margin-bottom: 8px; font-size: 1.6rem; color: #22303f; }
+  .sheet-sub { text-align: center; color: #5a6672; margin-bottom: 36px; }
+  .options { display: grid; gap: 36px; max-width: 1150px; margin: 0 auto; }
+
+  .option { border-radius: 22px; overflow: hidden; box-shadow: 0 24px 50px -24px rgba(30,25,10,.45); }
+  .option-tag {
+    padding: 14px 26px; font-weight: 700; font-size: .95rem; letter-spacing: .06em;
+    text-transform: uppercase; background: #22303f; color: #f6eed9;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .option-tag .font-note { font-weight: 400; text-transform: none; letter-spacing: 0; opacity: .8; font-size: .88rem; }
+
+  .mini-hero {
+    display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center;
+    padding: 54px 48px;
+  }
+  .mini-hero .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .75rem; font-weight: 700; margin-bottom: 12px; }
+  .mini-hero h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); line-height: 1.15; margin-bottom: 14px; }
+  .mini-hero p { font-size: 1.02rem; line-height: 1.55; max-width: 440px; }
+  .mini-hero .btn {
+    display: inline-block; margin-top: 22px; padding: 13px 26px; border-radius: 999px;
+    font-weight: 700; text-decoration: none; font-size: .95rem;
+  }
+  .coin-wrap { max-width: 300px; margin: 0 auto; width: 100%; }
+  .coin-wrap svg { width: 100%; height: auto; display: block; }
+  .coin-arc, .coin-engrave { font-family: Georgia, serif; font-weight: 700; }
+
+  .chips { display: flex; gap: 10px; padding: 0 48px 30px; align-items: center; }
+  .chip { width: 40px; height: 40px; border-radius: 50%; border: 2px solid rgba(0,0,0,.15); }
+  .chips span.lbl { font-size: .82rem; color: inherit; opacity: .7; margin-left: 6px; }
+
+  /* ---------- OPTION A · Workshop Heritage ---------- */
+  .opt-a .mini-hero, .opt-a .chips {
+    background:
+      radial-gradient(circle at 15% 20%, rgba(47,74,58,.06), transparent 45%),
+      repeating-linear-gradient(45deg, rgba(120,100,60,.035) 0 2px, transparent 2px 6px),
+      #f5efe2;
+    color: #24382c;
+  }
+  .opt-a h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; color: #24382c; }
+  .opt-a .eyebrow { color: #a97e2f; }
+  .opt-a p { color: #4a5c50; }
+  .opt-a .btn { background: #2f4a3a; color: #f5efe2; }
+
+  /* ---------- OPTION B · Blueprint ---------- */
+  .opt-b .mini-hero, .opt-b .chips {
+    background:
+      linear-gradient(rgba(29,43,58,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(29,43,58,.045) 1px, transparent 1px),
+      #eef2f5;
+    background-size: 28px 28px, 28px 28px, auto;
+    color: #1d2b3a;
+  }
+  .opt-b h2 { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 800; letter-spacing: -.02em; color: #1d2b3a; }
+  .opt-b .eyebrow { color: #b06c3b; }
+  .opt-b p { color: #47586a; }
+  .opt-b .btn { background: #b06c3b; color: #fff6ec; }
+
+  /* ---------- OPTION C · Rust & Sand ---------- */
+  .opt-c .mini-hero, .opt-c .chips {
+    background:
+      radial-gradient(circle at 85% 10%, rgba(138,51,36,.07), transparent 50%),
+      repeating-linear-gradient(-35deg, rgba(150,90,40,.04) 0 3px, transparent 3px 9px),
+      #f3e9d8;
+    color: #4a2e20;
+  }
+  .opt-c h2 { font-family: "Palatino Linotype", Palatino, Georgia, serif; font-weight: 700; color: #6b2a1c; }
+  .opt-c .eyebrow { color: #8a3324; }
+  .opt-c p { color: #5c4436; }
+  .opt-c .btn { background: #8a3324; color: #f8ecdd; }
+
+  /* ---------- OPTION D · Evening Shift ---------- */
+  .opt-d .mini-hero, .opt-d .chips {
+    background:
+      radial-gradient(circle at 75% 15%, rgba(201,165,92,.16), transparent 55%),
+      radial-gradient(circle at 10% 85%, rgba(201,165,92,.08), transparent 45%),
+      #16212d;
+    color: #f6eed9;
+  }
+  .opt-d h2 { font-family: "Segoe UI", system-ui, sans-serif; font-weight: 700; color: #f6eed9; }
+  .opt-d .eyebrow { color: #c9a55c; }
+  .opt-d p { color: rgba(246,238,217,.75); }
+  .opt-d .btn { background: linear-gradient(160deg, #c9a55c, #a97e2f); color: #241a06; }
+
+  @media (max-width: 760px) {
+    .mini-hero { grid-template-columns: 1fr; padding: 38px 26px; }
+    .coin-wrap { max-width: 230px; order: -1; }
+    .chips { padding: 0 26px 26px; }
+  }
+</style>
+</head>
+<body>
+
+<h1 class="sheet-title">Last Round — pick a direction</h1>
+<p class="sheet-sub">Same page, four different moods. Colors, background texture, and heading font all change.</p>
+
+<div class="options">
+
+  <div class="option opt-a">
+    <div class="option-tag"><span>A · Workshop Heritage</span><span class="font-note">Heading font: Georgia (classic serif) · cream + forest green + brass</span></div>
+    <div class="mini-hero">
+      <div>
+        <p class="eyebrow">The retirement coin for the trades</p>
+        <h2>Thirty years on the job deserves more than a clock.</h2>
+        <p>One premium coin, struck for their trade, engraved with their name and their years — bought by the crew that worked beside them.</p>
+        <a class="btn" href="#">See the Coins</a>
+      </div>
+      <div class="coin-wrap" data-coin></div>
+    </div>
+    <div class="chips">
+      <span class="chip" style="background:#f5efe2"></span>
+      <span class="chip" style="background:#2f4a3a"></span>
+      <span class="chip" style="background:#a97e2f"></span>
+      <span class="chip" style="background:#24382c"></span>
+      <span class="lbl">parchment · forest · brass · pine ink</span>
+    </div>
+  </div>
+
+  <div class="option opt-b">
+    <div class="option-tag"><span>B · Blueprint</span><span class="font-note">Heading font: Segoe UI Bold (modern sans) · cool gray grid + navy + copper</span></div>
+    <div class="mini-hero">
+      <div>
+        <p class="eyebrow">The retirement coin for the trades</p>
+        <h2>Thirty years on the job deserves more than a clock.</h2>
+        <p>One premium coin, struck for their trade, engraved with their name and their years — bought by the crew that worked beside them.</p>
+        <a class="btn" href="#">See the Coins</a>
+      </div>
+      <div class="coin-wrap" data-coin></div>
+    </div>
+    <div class="chips">
+      <span class="chip" style="background:#eef2f5"></span>
+      <span class="chip" style="background:#1d2b3a"></span>
+      <span class="chip" style="background:#b06c3b"></span>
+      <span class="chip" style="background:#47586a"></span>
+      <span class="lbl">graph paper · navy · copper · steel</span>
+    </div>
+  </div>
+
+  <div class="option opt-c">
+    <div class="option-tag"><span>C · Rust &amp; Sand</span><span class="font-note">Heading font: Palatino (warm serif) · sand + oxblood + brass</span></div>
+    <div class="mini-hero">
+      <div>
+        <p class="eyebrow">The retirement coin for the trades</p>
+        <h2>Thirty years on the job deserves more than a clock.</h2>
+        <p>One premium coin, struck for their trade, engraved with their name and their years — bought by the crew that worked beside them.</p>
+        <a class="btn" href="#">See the Coins</a>
+      </div>
+      <div class="coin-wrap" data-coin></div>
+    </div>
+    <div class="chips">
+      <span class="chip" style="background:#f3e9d8"></span>
+      <span class="chip" style="background:#8a3324"></span>
+      <span class="chip" style="background:#a97e2f"></span>
+      <span class="chip" style="background:#5c4436"></span>
+      <span class="lbl">sand · oxblood · brass · leather</span>
+    </div>
+  </div>
+
+  <div class="option opt-d">
+    <div class="option-tag"><span>D · Evening Shift</span><span class="font-note">Heading font: Segoe UI (clean sans) · deep navy + brass glow — dark, premium</span></div>
+    <div class="mini-hero">
+      <div>
+        <p class="eyebrow">The retirement coin for the trades</p>
+        <h2>Thirty years on the job deserves more than a clock.</h2>
+        <p>One premium coin, struck for their trade, engraved with their name and their years — bought by the crew that worked beside them.</p>
+        <a class="btn" href="#">See the Coins</a>
+      </div>
+      <div class="coin-wrap" data-coin></div>
+    </div>
+    <div class="chips">
+      <span class="chip" style="background:#16212d"></span>
+      <span class="chip" style="background:#c9a55c"></span>
+      <span class="chip" style="background:#f6eed9"></span>
+      <span class="lbl">midnight · brass · cream</span>
+    </div>
+  </div>
+
+</div>
+
+<script src="coins.js"></script>
+<script>
+  document.querySelectorAll('[data-coin]').forEach(slot =>
+    renderCoin(slot, { trade: 'electrician', name: 'R. MARTINEZ', years: '1994–2026' }));
+</script>
+</body>
+</html>

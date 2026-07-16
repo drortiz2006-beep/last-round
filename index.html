@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last Round — The Retirement Coin for the Trades</title>
+<meta name="description" content="One premium engraved coin for one retiring tradesperson — bought by the crew. Electricians, linemen, nurses, welders. Every coin has two sides: the trade, and the name.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Last Round</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#lineup">The Coins</a>
+      <a href="#preview">Engrave Yours</a>
+      <a href="#how">How It Works</a>
+      <a class="nav-cta" href="#lineup">Shop the Lineup</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">The retirement coin for the trades</p>
+        <h1>Thirty years on the job deserves more than a clock.</h1>
+        <p class="hero-sub">One premium coin, struck for their trade, engraved with their name and their years — bought by the crew that worked beside them. <em>Every coin has two sides: the trade, and the name.</em></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#lineup">See the Coins</a>
+          <a class="btn btn-ghost" href="#preview">Try the Engraving</a>
+        </div>
+        <p class="hero-note">Made to order · Engraved by hand · Ships in 10–14 business days</p>
+      </div>
+      <div class="hero-coin">
+        <div class="coin-glow"></div>
+        <div id="hero-coin-slot" class="coin-slot coin-slot-lg" aria-label="Engraved electrician retirement coin"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section class="problem light-section">
+    <div class="section-inner narrow">
+      <p class="eyebrow light">The pooled gift, done right</p>
+      <h2>Your crew pooled $150.<br>Don't buy him a clock.</h2>
+      <p>Somebody on the crew is retiring. The envelope goes around, everyone throws in, and then someone has to pick the gift. It's always the same shortlist — an engraved clock, a plaque, a gift card. Opened once, thanked politely, forgotten in a drawer.</p>
+      <p>A coin is different. It goes in a pocket, on a desk, in a display case. It gets handed to grandkids. It says what the crew actually means: <strong>you were one of us, and we won't forget it.</strong></p>
+    </div>
+  </section>
+
+  <!-- LINEUP -->
+  <section class="lineup" id="lineup">
+    <div class="section-inner">
+      <p class="eyebrow">The lineup</p>
+      <h2>One coin per trade. Struck for the work.</h2>
+      <p class="section-sub">Each design is specific to the trade — the tools, the symbols, the pride. Personalized with the retiree's name and years of service.</p>
+      <div class="coin-grid" id="coin-grid"><!-- coin cards injected by app.js --></div>
+      <p class="lineup-note">Don't see your trade? More designs are coming — machinists, teachers, firefighters. <a href="#contact">Tell us which trade to strike next.</a></p>
+    </div>
+  </section>
+
+  <!-- ENGRAVING PREVIEW -->
+  <section class="preview light-section" id="preview">
+    <div class="section-inner preview-grid">
+      <div class="preview-copy">
+        <p class="eyebrow light">Try it now</p>
+        <h2>See their name on the coin.</h2>
+        <p>Type the retiree's name and their years on the job. This is exactly what gets engraved — no fonts to pick, no design work on your end. We handle the rest.</p>
+        <form class="preview-form" id="preview-form" autocomplete="off">
+          <label>Trade
+            <select id="preview-trade"></select>
+          </label>
+          <label>Name on the coin
+            <input type="text" id="preview-name" maxlength="18" placeholder="R. MARTINEZ" value="R. MARTINEZ">
+          </label>
+          <div class="year-row">
+            <label>First year
+              <input type="text" id="preview-start" maxlength="4" inputmode="numeric" placeholder="1994" value="1994">
+            </label>
+            <label>Last year
+              <input type="text" id="preview-end" maxlength="4" inputmode="numeric" placeholder="2026" value="2026">
+            </label>
+          </div>
+        </form>
+        <p class="preview-years-note" id="preview-summary"></p>
+      </div>
+      <div class="preview-coin">
+        <div class="coin-glow"></div>
+        <div id="preview-coin-slot" class="coin-slot coin-slot-lg" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="section-inner">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps. One great send-off.</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">1</span>
+          <h3>The crew pools the money</h3>
+          <p>Same envelope that goes around for every retirement — just pointed at something worth keeping. Split eight ways, it's less than lunch each.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">2</span>
+          <h3>Order with the name & years</h3>
+          <p>Pick the trade, type the retiree's name and years of service at checkout. That's the whole job — we take it from there.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">3</span>
+          <h3>Engraved & shipped</h3>
+          <p>Each coin is individually engraved after you order and ships in 10–14 business days, ready for the retirement party.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICE SPLIT -->
+  <section class="split light-section">
+    <div class="section-inner narrow">
+      <p class="eyebrow light">Do the math</p>
+      <h2>Split across the crew, it's the cheapest great gift you'll ever buy.</h2>
+      <div class="split-widget">
+        <div class="split-readout">
+          <span class="split-price" id="split-each">$17.50</span>
+          <span class="split-label">per person</span>
+        </div>
+        <div class="split-controls">
+          <label for="split-range">Crew size: <strong id="split-count">8 people</strong></label>
+          <input type="range" id="split-range" min="2" max="20" value="8" step="1">
+          <p class="split-caption">One $99.99 coin · pooled the way retirement gifts already are</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY NOW -->
+  <section class="whynow">
+    <div class="section-inner narrow">
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-big">11,400</span>
+          <span class="stat-label">Americans turn 65 every single day — a record pace through 2027</span>
+        </div>
+        <div class="stat">
+          <span class="stat-big">4.18M</span>
+          <span class="stat-label">hit retirement age in 2025 alone — the most ever recorded</span>
+        </div>
+      </div>
+      <p class="whynow-line">Nurses, linemen, and the skilled trades are retiring faster than any other occupations. Someone on your crew is next. Send them off right.</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq light-section" id="faq">
+    <div class="section-inner narrow">
+      <p class="eyebrow">Questions</p>
+      <h2>The fine print, in plain English.</h2>
+      <details>
+        <summary>How long does it take?</summary>
+        <p>Every coin is engraved to order. Allow 10–14 business days from order to delivery — order as soon as the retirement date is set.</p>
+      </details>
+      <details>
+        <summary>What exactly gets engraved?</summary>
+        <p>The retiree's name and their years of service (for example, <em>R. MARTINEZ · 1994–2026</em>). You enter both at checkout — use the preview above to see it first.</p>
+      </details>
+      <details>
+        <summary>What if their trade isn't listed?</summary>
+        <p>We're striking new trades based on demand. Reach out and tell us the trade — it genuinely moves the list.</p>
+      </details>
+      <details>
+        <summary>Where do I buy?</summary>
+        <p>Checkout runs through our Etsy shop — buyer protection, secure payment, tracked shipping. Listings are opening trade by trade; buttons above go live as each one opens.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="section-inner narrow">
+      <h2>The last round is on the crew.</h2>
+      <p>Pick the trade. Add the name. We'll strike the rest.</p>
+      <a class="btn btn-primary btn-lg" href="#lineup">Shop the Lineup</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <div class="section-inner footer-inner">
+    <div>
+      <span class="brand-name footer-brand">Last Round</span>
+      <p class="footer-tag">Every coin has two sides: the trade, and the name.</p>
+    </div>
+    <div class="footer-meta">
+      <p>Made to order · Engraved individually · Ships in 10–14 business days</p>
+      <p class="footer-copyright">© 2026 Last Round</p>
+    </div>
+  </div>
+</footer>
+
+<script src="coins.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
